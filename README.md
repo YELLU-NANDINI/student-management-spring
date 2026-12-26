@@ -119,6 +119,23 @@ The project also demonstrates automatic bean discovery using
 - This project does not use Spring Boot.
 - No database or REST API is used.
 
+## Console Output Screenshots
+
+### 1. Add and View Students
+![Add and View](screenshots/spring-add-view.png.png)
+
+### 2. Delete Student
+![Delete Student](screenshots/spring-delete.png.png)
+
+### 3. Search Student
+![Search Student](screenshots/spring-search.png.png)
+
+### 4. Update Student
+![Update Student](screenshots/spring-update.png.png)
+
+### 5. Validation
+![Validation](screenshots/spring-validation.png.png)
+
 ## Author
 
 Yellu Nandini
