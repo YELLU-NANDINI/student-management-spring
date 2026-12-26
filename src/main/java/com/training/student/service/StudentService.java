@@ -88,7 +88,7 @@ public class StudentService {
 
         repository.save(student);
 
-        System.out.println("Student added successfully!");
+        System.out.println("[SUCCESS] Student registered successfully!");
     }
 
     public void displayStudents() {
@@ -96,15 +96,32 @@ public class StudentService {
         List<Student> students = repository.findAll();
 
         if (students.isEmpty()) {
-
             System.out.println("No students found.");
-
             return;
         }
 
+        System.out.println("------------------------------------------------------------------------------------------");
+
+        System.out.printf(
+            "%-5s %-20s %-30s %-20s %-5s%n",
+            "ID", "FULL NAME", "EMAIL", "COURSE", "AGE"
+        );
+
+        System.out.println("------------------------------------------------------------------------------------------");
+
         for (Student student : students) {
-            System.out.println(student);
+
+            System.out.printf(
+                "%-5d %-20s %-30s %-20s %-5d%n",
+                student.getId(),
+                student.getFullName(),
+                student.getEmail(),
+                student.getCourse(),
+                student.getAge()
+            );
         }
+
+        System.out.println("------------------------------------------------------------------------------------------");
     }
 
     public void searchStudent(int id) {
@@ -113,7 +130,7 @@ public class StudentService {
 
         if (student == null) {
 
-            System.out.println("Student not found.");
+        	System.out.println("[ERROR] Student not found.");
 
         } else {
 
@@ -130,7 +147,7 @@ public class StudentService {
 
         if (existingStudent == null) {
 
-            System.out.println("Student not found.");
+        	System.out.println("[ERROR] Student not found.");
 
             return;
         }
@@ -151,11 +168,12 @@ public class StudentService {
 
         if (repository.update(student)) {
 
-            System.out.println("Student updated successfully!");
+        	System.out.println("[SUCCESS] Student details updated successfully!");
+
 
         } else {
 
-            System.out.println("Student not found.");
+        	System.out.println("[ERROR] Student not found.");
         }
     }
 
@@ -163,11 +181,10 @@ public class StudentService {
 
         if (repository.deleteById(id)) {
 
-            System.out.println("Student deleted successfully!");
-
+        	System.out.println("[SUCCESS] Student deleted successfully!");
         } else {
 
-            System.out.println("Student not found.");
+        	System.out.println("[ERROR] Student not found.");
         }
     }
 }

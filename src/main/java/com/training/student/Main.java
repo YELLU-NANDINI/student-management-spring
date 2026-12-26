@@ -16,7 +16,10 @@ public class Main {
             StudentService service =
                 context.getBean(StudentService.class);
 
-            System.out.println("===== STUDENT MANAGEMENT SYSTEM =====");
+            System.out.println("==================================================");
+            System.out.println("          STUDENT MANAGEMENT SYSTEM");
+            System.out.println("              SPRING FRAMEWORK");
+            System.out.println("==================================================");
 
             System.out.println("\n--- ADD STUDENTS ---");
 
